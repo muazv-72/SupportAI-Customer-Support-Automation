@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SupportAI — Customer Support</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SupportAI home"><span class="brand-mark">✦</span> SupportAI</a>
+      <span class="status"><i></i> AI support workspace</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">LET'S GET THIS SORTED</p>
+      <h1>Contact support</h1>
+      <p class="sub">Tell us what happened. Our support assistant will help you with the next steps.</p>
+    </section>
+
+    <section class="layout">
+      <form id="supportForm" class="panel form-panel">
+        <label for="customerName">Your name</label>
+        <input id="customerName" name="customer_name" autocomplete="name" placeholder="e.g. Rahul" required>
+
+        <label for="orderId">Order ID <span class="optional">Optional</span></label>
+        <input id="orderId" name="order_id" placeholder="e.g. ORD1025">
+
+        <label for="customerMessage">How can we help?</label>
+        <textarea id="customerMessage" name="customer_message" rows="5" placeholder="Describe the issue you're experiencing..." required></textarea>
+        <p class="privacy">Please don't include passwords, OTPs or full payment card details.</p>
+
+        <button id="sendButton" type="submit"><span>Send message</span><span aria-hidden="true">↗</span></button>
+        <p id="formStatus" class="form-status" role="status">Your message is sent securely to our support workflow.</p>
+      </form>
+
+      <section class="panel response-panel" aria-live="polite">
+        <p class="eyebrow">SUPPORT RESPONSE</p>
+        <div id="emptyState" class="empty">
+          <div class="spark">✦</div>
+          <h2>Here's how we can help</h2>
+          <p>Your response will appear here after you send a message.</p>
+        </div>
+        <div id="responseContent" hidden>
+          <div class="response-heading"><span class="check">✓</span><span>Response generated</span></div>
+          <p id="aiResponse" class="ai-response"></p>
+          <div class="meta">
+            <span>Support: <b id="supportLevel">—</b></span>
+            <span>Priority: <b id="priority">—</b></span>
+            <span>Model: <b id="selectedModel">—</b></span>
+          </div>
+          <div class="actions">
+            <button id="resetButton" class="secondary" type="button">Start another request</button>
+            <button id="copyButton" class="secondary" type="button">Copy response</button>
+          </div>
+          <button id="demoButton" class="demo-button" type="button" hidden>✦ Try another demo request</button>
+        </div>
+      </section>
+    </section>
+    <footer>SupportAI · Feature-flagged AI customer support prototype</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="config.local.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
